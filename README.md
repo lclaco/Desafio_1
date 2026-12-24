@@ -12,3 +12,13 @@ El modesto almacén|kiosko|tienda XXXXXX dedicado a la venta de XXXXXX (a su pre
 - ArrayList o arrays normales
 - Generar casos de prueba (cobertura sobre 90%)
 - Generar modelo UML de clases
+
+## Ejecución local (JDK 11+)
+
+`javac -encoding UTF-8 -d build puntodeventa/src/puntodeventa/{Producto,LineaDetalle,Venta,PuntoDeVenta}.java`
+
+`java -cp build puntodeventa.PuntoDeVenta`
+
+El prototipo utiliza almacenamiento en memoria. El reporte CSV aparece en el enunciado original, pero no está implementado en esta revisión. Los tests JUnit 5 validan el subtotal, total y atributos.
+
+Prueba de regresión sin dependencias, después de compilar las clases indicadas: `javac -encoding UTF-8 -cp build -d build tests/Smoke.java && java -cp build Smoke`.

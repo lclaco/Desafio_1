@@ -1,0 +1,1 @@
+import puntodeventa.*;class Smoke{public static void main(String[] args){Venta v=new Venta();v.agregarLineaDetalle(new LineaDetalle(2,new Producto("P1","P",1000)));if(v.calcularTotal()!=2000)throw new AssertionError();}}

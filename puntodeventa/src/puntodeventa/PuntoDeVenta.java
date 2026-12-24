@@ -1,11 +1,11 @@
 package puntodeventa;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.Scanner;
 
 public class PuntoDeVenta {
 
+	private static final Scanner scanner = new Scanner(System.in);
 	private static ArrayList<Producto> productos = new ArrayList<Producto>();
 	private static ArrayList<Venta> ventas = new ArrayList<Venta>();
 
@@ -46,16 +46,16 @@ public class PuntoDeVenta {
 			
 		} while (opcionSeleccionada != OPCION_MENU_SALIR);
 		
-		System.out.printf("Seleccionó la opción %d", opcionSeleccionada);
+		System.out.printf("SeleccionÃ³ la opciÃ³n %d", opcionSeleccionada);
 	}
 
 	
 
 
 	private static void crearProducto() {
-		Scanner scanner = new Scanner(System.in);
 		
-		System.out.println("Por favor ingrese un código para su producto");
+		
+		System.out.println("Por favor ingrese un cÃ³digo para su producto");
 		String codigoDeProducto = scanner.nextLine();
 		
 		System.out.println("Por favor ingrese un nombre para su producto");
@@ -64,13 +64,15 @@ public class PuntoDeVenta {
 		System.out.println("Por favor ingrese un precio para su producto");
 		
 		try {
-			int precioProducto = scanner.nextInt();
+			int precioProducto = Integer.parseInt(scanner.nextLine().trim());
+			if (precioProducto < 0) throw new IllegalArgumentException();
 			
+			if (codigoDeProducto.isBlank() || buscarProducto(codigoDeProducto) != null) { System.out.println("CÃ³digo vacÃ­o o duplicado"); return; }
 			Producto productoNuevo = new Producto(codigoDeProducto,nombreProducto,precioProducto);
 			productos.add(productoNuevo);
 		
-		} catch (java.util.InputMismatchException ime) {
-			System.out.println("\n El precio debe ser en números \n");
+		} catch (IllegalArgumentException ime) {
+			System.out.println("\n El precio debe ser en nÃºmeros \n");
 		}
 	}
 
@@ -87,7 +89,7 @@ public class PuntoDeVenta {
 	private static void eliminarProducto() {
 	
 			System.out.println("ingrese el codigo del producto");
-			Scanner scanner = new Scanner(System.in);
+			
 			String codigos = scanner.nextLine();
 			/*
 			 * for(Producto p : productos) { if ( p.getCodigo().equalsIgnoreCase(codigos)) {
@@ -125,30 +127,31 @@ public class PuntoDeVenta {
 		verProducto();
 		
 		System.out.println("ingrese el codigo del producto que quiere comprar");
-		Scanner scanner = new Scanner(System.in);
+		
 		String codigo = scanner.nextLine();
 		Producto producto = buscarProducto(codigo);
 		
 		
 		System.out.println("ingrese la cantidad quiere comprar");
 		try {
-			int cantidad = scanner.nextInt();
+			int cantidad = Integer.parseInt(scanner.nextLine().trim());
+			if (cantidad <= 0 || producto == null) throw new IllegalArgumentException();
 			LineaDetalle lineaDetalle = new LineaDetalle(cantidad,producto);
 			venta.agregarLineaDetalle(lineaDetalle);
-		} catch (java.util.InputMismatchException ime) {
-			System.out.println("\n Solo se permiten números para la cantidad \n");
+		} catch (IllegalArgumentException ime) {
+			System.out.println("\n Solo se permiten nÃºmeros para la cantidad \n");
 		}
 		System.out.println("Desea Agregar mas productos al carro: [si/no]");
-		String seguirAgregandoProductosStr = scanner.next();
+		String seguirAgregandoProductosStr = scanner.nextLine();
 		
 		seguirAgregandoProductos = seguirAgregandoProductosStr.equalsIgnoreCase("SI")?true:false;
 		}while(seguirAgregandoProductos);
 		
-		Scanner scanner = new Scanner(System.in);
-		System.out.println("¿La venta fue pagada? SI/NO");
+		
+		System.out.println("Â¿La venta fue pagada? SI/NO");
 		boolean ventaPagada = scanner.nextLine().equalsIgnoreCase("SI")?true:false;
 		
-		if (ventaPagada) {
+		if (ventaPagada && !venta.getLineasDetalle().isEmpty()) {
 			ventas.add(venta);
 		}
 		
@@ -160,9 +163,10 @@ public class PuntoDeVenta {
 		
 		do {
 			System.out.println("ingrese el codigo del producto");
-			Scanner scanner = new Scanner(System.in);
+			
 			String codigos = scanner.nextLine();
-			Producto producto = buscarProducto(codigos);	
+			Producto producto = buscarProducto(codigos);
+			if (producto == null) { System.out.println("Producto no encontrado"); return; }	
 			
 			
 			System.out.println("Por favor ingrese el nuevo un nombre para su producto");
@@ -171,21 +175,22 @@ public class PuntoDeVenta {
 			
 			try{
 				System.out.println("Por favor ingrese el nuevo precio para su producto");
-				int precioProducto = scanner.nextInt();
+				int precioProducto = Integer.parseInt(scanner.nextLine().trim());
+				if (precioProducto < 0) throw new IllegalArgumentException();
 				producto.setPrecio(precioProducto);	
-			} catch (java.util.InputMismatchException ime) {
-				System.out.println("\n Solo se permiten números para la cantidad \n");
+			} catch (IllegalArgumentException ime) {
+				System.out.println("\n Solo se permiten nÃºmeros para la cantidad \n");
 			}
 			
 			System.out.println("Desea modificar mas productos al carro: [si/no]");
-			String seguirModificandoProductosStr = scanner.next();
+			String seguirModificandoProductosStr = scanner.nextLine();
 			
 			seguirModificandoProductos = seguirModificandoProductosStr.equalsIgnoreCase("SI")?true:false;
 		
 		}while(seguirModificandoProductos);
 		
-		Scanner scanner = new Scanner(System.in);
-		System.out.println("¿Term? SI/NO");
+		
+		System.out.println("Â¿Term? SI/NO");
 		boolean productoActualizado = scanner.nextLine().equalsIgnoreCase("SI")?true:false;
 		
 		
@@ -218,15 +223,16 @@ public class PuntoDeVenta {
 		System.out.println("6. IMPRIMIR BOLETA");
 		System.out.println("7. EXIT");
 		
-		System.out.println("\n-------------------------------- \n *POR FAVOR DIGITE UNA OPCIÓN* \n--------------------------------");
+		System.out.println("\n-------------------------------- \n *POR FAVOR DIGITE UNA OPCIÃ“N* \n--------------------------------");
 		
-		Scanner scanner = new Scanner( System.in);	
+			
 		
 		try {
-			int opcionSeleccionada = scanner.nextInt();
+			if (!scanner.hasNextLine()) return OPCION_MENU_SALIR;
+			int opcionSeleccionada = Integer.parseInt(scanner.nextLine().trim());
 			return opcionSeleccionada;
-		} catch (java.util.InputMismatchException ime) {
-			System.out.println("\n Solo se permiten números \n");
+		} catch (IllegalArgumentException ime) {
+			System.out.println("\n Solo se permiten nÃºmeros \n");
 		}
 		return 0;
 	}
